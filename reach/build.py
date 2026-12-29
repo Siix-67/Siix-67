@@ -1,6 +1,6 @@
 """Junta tudo num único ficheiro que abre sem internet: reach-proposta.html"""
 import base64, pathlib
-SITE = ''  # endereço final, por exemplo 'https://exemplo.com/reach/': a imagem do link no WhatsApp precisa dele
+SITE = 'https://reach-proposta.pages.dev/'  # endereço final, por exemplo 'https://exemplo.com/reach/': a imagem do link no WhatsApp precisa dele
 d = pathlib.Path(__file__).parent
 r = lambda n: (d / n).read_text(encoding='utf-8')
 font = 'data:font/woff2;base64,' + base64.b64encode((d / 'fonts/hanken.woff2').read_bytes()).decode()
