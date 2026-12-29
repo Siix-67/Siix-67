@@ -1,0 +1,9 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();
+const p=await b.newPage({viewport:{width:1600,height:900},deviceScaleFactor:2.5});await p.goto('http://localhost:8099/site/index.html');
+await p.fill('#biz','Padaria da Avó');await p.addStyleTag({content:'.show,.services,.lab,body{background:transparent!important}.wa,.bar{display:none!important}*{animation:none!important;transition:none!important}'});
+const shot=async(s,f,n,sel)=>{await p.click(`#svc button:nth-child(${s})`);await p.click(`#fmt button:nth-child(${f})`);await p.waitForTimeout(250);await p.locator(sel).screenshot({path:`img/${n}.png`,omitBackground:true});console.log(n,JSON.stringify(await p.locator(sel).boundingBox()))};
+await shot(1,1,'fb','#mock .card');await shot(1,2,'ig','#mock .phone');await shot(2,1,'google','#mock .card');await shot(2,3,'yt','#mock .card');
+const R=await p.evaluate(()=>{const o={};for(const s of ['.proof','.services','.sim','.benefits','.ask','#biz','#mock','#fmt','.sim-grid','.dial','#results','#take','#fold','#deck','.ticket','#views','.coins','#processo'])for(const e of [document.querySelector(s)]){const r=e.getBoundingClientRect();o[s]=[r.x,r.y+scrollY,r.width,r.height].map(Math.round)}
+o.bg=['.proof','.services','.sim','.benefits','.ask'].map(s=>getComputedStyle(document.querySelector(s)).backgroundColor);return o});console.log(JSON.stringify(R));
+try{const q=await b.newPage({viewport:{width:1440,height:900},deviceScaleFactor:2,ignoreHTTPSErrors:false});await q.goto('https://reach.ao/',{waitUntil:'load',timeout:30000});await q.waitForTimeout(2500);const f=q.locator('form').first();console.log('form',JSON.stringify(await f.boundingBox()));await f.scrollIntoViewIfNeeded();await q.waitForTimeout(1200);await f.screenshot({path:'img/form.png'})}catch(e){console.log('old',e.message.slice(0,200))}
+await b.close()})()

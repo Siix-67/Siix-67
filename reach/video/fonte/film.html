@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="pt"><meta charset="utf-8"><title>filme</title>
+<style>
+@font-face{font-family:H;src:url(hanken.woff2) format("woff2");font-weight:100 900}
+:root{--royal:#001599;--deep:#000c5e;--lift:#1a30b4;--peri:#cdd2f5;--pale:#e9ebfb;--paper:#fbfbff;--sky:#0068d6}
+*{box-sizing:border-box;margin:0}body{width:1920px;height:1080px;overflow:hidden;background:var(--royal);font-family:H;-webkit-font-smoothing:antialiased;letter-spacing:-.02em}
+#cam,#ov,#wipe,#cap,#cur{position:absolute;inset:0;width:1920px;height:1080px}
+iframe{border:0;width:1600px;height:900px;position:absolute;left:0;top:0;transform-origin:0 0}
+.k{position:absolute;font-weight:560;letter-spacing:-.055em;line-height:.92;white-space:nowrap;transform-origin:50% 50%}
+.o{position:absolute;transform-origin:50% 50%}
+.pill{position:absolute;display:flex;align-items:center;gap:18px;height:92px;padding:0 38px 0 30px;border-radius:46px;background:var(--paper);color:var(--royal);font-size:40px;font-weight:560;letter-spacing:-.03em;white-space:nowrap}
+.ic{fill:currentColor;flex:none;display:block}
+.card{position:absolute;overflow:hidden;border-radius:26px}.card img,.o img{display:block;width:100%}
+#scr{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -20px #00083c88}.ch{display:inline-block;white-space:pre;transform-origin:50% 100%}#ring{position:absolute;left:0;top:0;width:180px;height:180px;border-radius:50%;border:10px solid #0a84ff;opacity:0}
+#cap span{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);background:var(--deep);color:#fff;font-size:38px;font-weight:600;letter-spacing:-.02em;padding:9px 24px 12px;border-radius:14px;white-space:nowrap}
+#cur svg{position:absolute;left:0;top:0;width:104px;height:104px;transform-origin:14% 8%}
+.tag{position:absolute;padding:12px 24px 15px;border-radius:12px;font-size:38px;font-weight:620}
+</style><body>
+<div id="cam"><div id="scr"><iframe id="f" src="site/index.html"></iframe></div></div><div id="ov"></div><canvas id="wipe" width="1920" height="1080"></canvas>
+<div id="cur"><svg viewBox="0 0 24 24"><path d="M4 2.2 19.6 13.4 12.6 14.5 16.2 21.6 13.1 23.1 9.6 15.9 4.6 20.6Z" fill="#fff" stroke="#000c5e" stroke-width="1.3" stroke-linejoin="round"/></svg><div id="ring"></div></div><div id="cap"></div>
+<script src="film.js"></script></body></html>
