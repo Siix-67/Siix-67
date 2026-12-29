@@ -10,6 +10,8 @@
 | `fx.js`, `icons.js` | Botões animados e ícones |
 | `app.js` | Painéis, simulador e formulário |
 | `comparacao.html` | Comparação com o site actual, para a reunião (`comparacao.src.html` é a fonte) |
+| `guiao-video.html` | Guião para gravar o vídeo do site (texto em `apresentacao/guiao.py`) |
+| `apresentacao/` | Apresentação institucional em PowerPoint e PDF, com os tipos de letra a instalar |
 | `build.py` | Volta a gerar `reach-proposta.html` depois de uma alteração (`python3 build.py`) |
 
 ## Antes de publicar no domínio do cliente
