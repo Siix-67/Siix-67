@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-AO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>REACH: antes e depois</title>
+<style>
+@font-face{font-family:Hanken;src:url(@FONT@) format("woff2");font-weight:100 900}
+:root{--royal:#001599;--peri:#cdd2f5;--pale:#e9ebfb;--paper:#fbfbff;--sky:#0068d6;--out:cubic-bezier(.16,1,.3,1);--gut:clamp(20px,4.4vw,72px);color-scheme:light}
+*{box-sizing:border-box;min-width:0;margin:0}body{font:400 17px/1.5 Hanken,Arial,sans-serif;color:var(--royal);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2{font-weight:540;letter-spacing:-.045em;line-height:1;text-wrap:balance}h1{font-size:clamp(42px,6.4vw,104px)}h2{font-size:clamp(34px,4.4vw,68px);margin-bottom:clamp(28px,3.5vw,52px)}
+section,header{padding:clamp(64px,8vw,130px) var(--gut)}section>*,header>*{max-width:1300px;margin-inline:auto}
+header{background:var(--royal);color:var(--paper);padding-top:36px;padding-bottom:clamp(180px,24vw,360px)}
+header .logo{display:block;width:120px;height:38px;color:var(--peri);margin:0 0 clamp(44px,6vw,90px)}header .logo{margin-inline:0}@media(min-width:1445px){header .logo{margin-inline:calc((100% - 1300px)/2)}}
+header p{margin-top:22px;font-size:clamp(18px,1.5vw,22px)}header p span{display:block;max-width:52ch}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}:focus-visible{outline:3px solid #0a84ff;outline-offset:3px;border-radius:4px}
+.ic{width:24px;height:24px;fill:currentColor;flex:none}
+.cmp{padding-top:0;margin-top:calc(clamp(180px,24vw,360px)*-1 + 20px)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;color:#fff;margin-bottom:16px}.bar div{display:flex;flex-wrap:wrap;gap:6px}
+.bar button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 16px;border-radius:9px;font-weight:600;color:var(--peri);transition:background-color .3s,color .3s}@media(hover:hover){.bar button:hover{color:#fff}}.bar button:active{transform:scale(.97)}.bar button[aria-pressed=true]{background:var(--paper);color:var(--royal)}
+.view{position:relative;aspect-ratio:1440/900;border-radius:16px;overflow:hidden;background:var(--peri);box-shadow:0 30px 70px -30px #000c5e99;--x:50%;touch-action:pan-y}
+.view.m{aspect-ratio:390/780;max-width:min(400px,100%)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}.view .old{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.view b{position:absolute;bottom:16px;padding:7px 13px;border-radius:7px;background:#000c5e;color:#fff;font-size:15px;font-weight:600}.view .l{left:16px}.view .r{right:16px;background:var(--sky)}
+.view{cursor:ew-resize;user-select:none}.view img{pointer-events:none}.view input{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.view i{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:#fff;pointer-events:none;box-shadow:0 0 0 1px #00159933}
+.view i::after{content:"";position:absolute;top:50%;left:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23001599' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 5 2.500 10 7 15M13 5l4.500 5L13 15'/%3E%3C/svg%3E") center/28px no-repeat;box-shadow:0 4px 18px #000c5e55}
+.view input:focus-visible~i{outline:3px solid #0a84ff;outline-offset:3px}
+.say{margin-top:20px;font-size:clamp(18px,1.5vw,21px);max-width:62ch;margin-left:max(0px,calc((100% - 1300px)/2))}
+.rows{background:var(--pale)}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4.500fr) minmax(0,4.500fr);gap:10px clamp(20px,3vw,48px);padding:24px 0;border-top:1px solid #aab2ec;line-height:1.4}
+.row h3{font-size:21px;font-weight:600;letter-spacing:-.02em;display:flex;gap:13px;align-items:flex-start;line-height:1.25}.row p:last-child{font-weight:600}.row small{display:block;font-size:14px;font-weight:560;opacity:.8}
+.nums{background:var(--royal);color:var(--paper)}
+.num{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:14px clamp(20px,4vw,64px);padding:24px 0;border-top:1px solid #3a4ec4}
+.num h3{font-size:21px;font-weight:600;letter-spacing:-.02em}.num p{color:var(--peri);font-size:16px;margin-top:4px}
+.b{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:center;gap:12px;margin:5px 0;font-size:15px}.b span{display:block;height:36px;border-radius:5px;background:#4358c8;width:var(--w);min-width:84px;padding:0 12px;line-height:36px;font-weight:600;font-size:17px;white-space:nowrap}.b+.b span{background:var(--paper);color:var(--royal)}
+.foot{margin-top:26px;color:var(--peri);font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,6vw,96px)}.two h2{font-size:clamp(30px,3.200vw,48px);margin-bottom:26px}.two ul{list-style:none;padding:0}.two li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--peri)}.two .ic{margin-top:1px}
+@media(max-width:760px){.row,.num,.two{grid-template-columns:minmax(0,1fr)}.bar button{padding:0 12px;font-size:15px}.view:not(.m) b{font-size:13px;bottom:8px}.view .l{left:8px}.view .r{right:8px}}
+</style></head><body>
+<header><svg class="logo" viewBox="9 12 535 166" role="img" aria-label="REACH"><path fill="currentColor" fill-rule="evenodd" d="@LOGO@"/></svg>
+<h1>O site atual e a nova proposta, lado a lado</h1><p><span>Arrasta a linha para comparar. As capturas do site atual são de reach.ao, a 29 de dezembro de 2026.</span></p></header>
+<section class="cmp" aria-label="Comparação visual">
+<div class="bar"><div id="tabs"></div><div id="dev"></div></div>
+<div class="view" id="view"><img id="new" alt=""><img id="old" class="old" alt=""><b class="l">Atual</b><b class="r">Proposta</b><input id="x" type="range" min="0" max="100" value="50" aria-label="Posição da linha de comparação"><i></i></div>
+<p class="say" id="say" aria-live="polite"></p></section>
+<section class="rows"><h2>O que muda em cada parte</h2><div id="rows"></div></section>
+<section class="nums"><h2>O que medimos</h2><div id="nums"></div><p class="foot">Medido no mesmo browser, a 1440 × 900, sem contar o Meta Pixel. O peso da proposta vem de um servidor de teste; no alojamento final pode variar um pouco.</p></section>
+<section><div class="two"><div><h2>O que já estava bem e ficou</h2><ul id="keep"></ul></div><div><h2>O que falta para publicar</h2><ul id="todo"></ul></div></div></section>
+<script>
+const I=@ICONS@,G=@IMG@;
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${I[n]}"/></svg>`,$=i=>document.getElementById(i);
+const T=[['visible','Abertura','Antes: um título centrado e logo a seguir um formulário. Agora: a marca forma-se com milhares de pontos, que são as pessoas à procura, e o botão principal está à vista.'],
+['coins','200.000 USD','Antes: três frases soltas com ícones. Agora: 200 moedas de 1.000 USD, para se perceber o valor e o que ele garante a quem contrata.'],
+['meta','Serviços','Antes: três cartões para ler. Agora: o visitante escreve o nome do negócio e vê-o dentro dos anúncios.'],
+['send','Pedido','Antes: dez perguntas e três campos numa só coluna. Agora: uma pergunta de cada vez, com ícones e o resumo ao lado.']];
+let t=0,d=innerWidth<700?'m':'d';
+function show(){$('view').className='view'+(d==='m'?' m':'');$('old').src=G['a-'+d+t];$('new').src=G['b-'+d+t];$('old').alt='Site atual: '+T[t][1];$('new').alt='Proposta: '+T[t][1];$('say').textContent=T[t][2];
+[...$('tabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===t));[...$('dev').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===d))}
+$('tabs').innerHTML=T.map(x=>`<button type="button">${ic(x[0])}${x[1]}</button>`).join('');$('dev').innerHTML='<button type="button" data-d="d">Computador</button><button type="button" data-d="m">Telemóvel</button>';
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>{t=i;show()});[...$('dev').children].forEach(b=>b.onclick=()=>{d=b.dataset.d;show()});
+const X=v=>$('view').style.setProperty('--x',v+'%');$('x').oninput=e=>X(e.target.value);
+let g=0;const V=$('view'),mv=e=>{const r=V.getBoundingClientRect(),v=Math.min(100,Math.max(0,(e.clientX-g-r.left)/r.width*100));$('x').value=v;X(v)};let dr=null;
+V.onpointerdown=e=>{if(dr!==null)return;dr=e.pointerId;const r=V.getBoundingClientRect(),d=e.clientX-r.left-r.width*parseFloat(V.style.getPropertyValue('--x')||50)/100;g=Math.abs(d)<34?d:0;V.setPointerCapture(dr);if(e.pointerType==='mouse')mv(e)};
+V.onpointermove=e=>{if(e.pointerId===dr)mv(e)};V.onpointerup=V.onpointercancel=e=>{if(e.pointerId===dr)dr=null};show();
+$('rows').innerHTML=[['visible','Primeira impressão','Título, texto e início do formulário. Nada mostra o que a REACH faz.','A ideia da marca acontece à frente do visitante e reage ao toque.'],
+['convert','Processo','Três cartões com texto.','Os pontos são atraídos, passam pelo funil e entram num ciclo, conforme se desce a página.'],
+['coins','Prova','“+200.000 USD” sem explicação.','Moedas que caem e se reorganizam em três leituras: investimento, resultados e crescimento.'],
+['meta','Serviços','Lista de serviços.','Montra interativa: seis formatos de anúncio com o nome do negócio do visitante, mais a monitorização e os relatórios.'],
+['wallet','Simulador','Não existe.','Investimento, leads, clientes e vendas com os números do próprio visitante, levados para o pedido.'],
+['send','Pedido de orçamento','Tudo de uma vez, antes de apresentar a empresa.','Uma pergunta de cada vez, no fim da página. As respostas guardam-se se a página recarregar.'],
+['contact','Email','Mostra geral@reach.ao, mas abre info@reach.ao.','O endereço que se lê é o que se abre.'],
+['few','Menu no telemóvel','Sem menu: só o logótipo.','Menu completo e botão de orçamento sempre à mão.']
+].map(r=>`<div class="row"><h3>${ic(r[0])}${r[1]}</h3><p><small>Atual</small>${r[2]}</p><p><small>Proposta</small>${r[3]}</p></div>`).join('');
+$('nums').innerHTML=[['Peso para carregar','Menos dados móveis gastos por visita.',164,94,' KB'],['Perguntas visíveis de cada vez','As dez são as mesmas nos dois sites.',10,1,''],['Tamanho da página, em ecrãs','A proposta é mais comprida: ganhou o simulador e secções com scroll animado. O botão de orçamento está logo no primeiro ecrã.',6,12.5,'']
+].map(([h,p,a,b,u])=>{const m=Math.max(a,b),f=v=>String(v).replace('.',',')+u;return`<div class="num"><div><h3>${h}</h3><p>${p}</p></div><div><div class="b">Atual<span style="--w:${a/m*100}%">${f(a)}</span></div><div class="b">Nova<span style="--w:${b/m*100}%">${f(b)}</span></div></div></div>`}).join('');
+const li=a=>a.map(([i,x])=>`<li>${ic(i)}<span>${x}</span></li>`).join('');
+$('keep').innerHTML=li([['proof','O logótipo, o azul e a promessa: “Transformamos procura em clientes reais”.'],['help','As dez perguntas e todas as respostas possíveis.'],['whatsapp','O contacto direto por WhatsApp.'],['accounts','Os campos que o servidor atual já recebe.']]);
+$('todo').innerHTML=li([['support','Ligar e testar o formulário no servidor da REACH.'],['clear','Termos e Política de Privacidade. No site atual os links não abrem nada.'],['owner','Casos reais de clientes, com autorização.'],['optim','Voltar a colocar o Meta Pixel.']]);
+</script></body></html>
