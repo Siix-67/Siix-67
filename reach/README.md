@@ -12,6 +12,7 @@
 | `comparacao.html` | Comparação com o site actual, para a reunião (`comparacao.src.html` é a fonte) |
 | `guiao-video.html` | Guião para gravar o vídeo do site (texto em `apresentacao/guiao.py`) |
 | `apresentacao/` | Apresentação institucional em PowerPoint e PDF, com os tipos de letra a instalar |
+| `partilha.jpg` | Imagem que aparece ao partilhar o link. O endereço final escreve-se em `SITE`, no `build.py` |
 | `video/` | Vídeo de apresentação do site (`reach-video-v01.mp4`), capa e, em `fonte/`, o código que o gera |
 | `build.py` | Volta a gerar `reach-proposta.html` depois de uma alteração (`python3 build.py`) |
 
